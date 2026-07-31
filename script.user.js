@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         nude-moon helper
-// @namespace    http://tampermonkey.net/
+// @namespace    https://github.com/drpxqq/nudemoonhelper
 // @version      1.0
 // @description  test
 // @author       drpxqq

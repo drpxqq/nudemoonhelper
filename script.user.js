@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         nude-moon helper
 // @namespace    https://github.com/drpxqq/nudemoonhelper
-// @version      1.0
+// @version      1.1
 // @description  test
 // @author       drpxqq
-// @match        https://*.nude-moon.fun/*
+// @include      /^https?:\/\/g\.nude-moon\.fun\/\d+-[^/]*online[^/]*/
 // @grant        GM_setValue
 // @grant        GM_getValue
 // ==/UserScript==
@@ -64,6 +64,15 @@
 
     slider.addEventListener('input', (e) => {
         updateWidth(e.target.value);
+    });
+
+    slider.addEventListener('change', () => slider.blur());
+    slider.addEventListener('mouseup', () => slider.blur());
+
+    slider.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            slider.blur();
+        }
     });
 
     window.addEventListener('load', () => updateWidth(slider.value));
